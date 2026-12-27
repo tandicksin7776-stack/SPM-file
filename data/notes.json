@@ -23,13 +23,13 @@
             },
             {
               "name": "Pengimbuhan Kata Majmuk",
-              "expression": "Awalan atau Akhiran + Kata Majmuk → ejaan terpisah (contoh: ambil alih → mengambil alih) | Apitan + Kata Majmuk → ejaan bercantum (contoh: meng + ambil alih + kan → mengambilalihkan)",
+              "expression": "Awalan atau Akhiran + Kata Majmuk → ejaan terpisah (contoh: ambil alih → mengambil alih) | Apitan + Kata Majmuk → ejaan bercantum (contoh: peng- + ambil alih + -an → pengambilalihan; meN- + kuat kuasa + -kan → menguatkuasakan)",
               "note": "Imbuhan apitan mencantumkan dua kata majmuk, manakala imbuhan awalan atau akhiran sahaja mengekalkan jarak antara kata dasar."
             },
             {
               "name": "Hukum Pengimbuhan meN- dan peN-",
-              "expression": "meN- + k/p/t/s → huruf awal luluh (meng-/mem-/men-/meny-); kecuali kata pinjaman seperti memproses, mengkaji, mentadbir, mensyukuri",
-              "note": "Huruf awal kata dasar asli luluh apabila menerima awalan meN- atau peN-, manakala kata pinjaman mengekalkan huruf pertamanya bagi memelihara identiti kata."
+              "expression": "meN- + k/p/t/s → huruf awal luluh (meng-/mem-/men-/meny-); kecuali kata pinjaman (memproses, mentadbir, mensyukuri) dan kekecualian kata asli Melayu 'mengkaji'",
+              "note": "Huruf awal kata dasar asli luluh apabila menerima awalan meN- atau peN-. Kata pinjaman mengekalkan huruf pertamanya, manakala 'mengkaji' ialah kekecualian kata asli Melayu bagi membezakan maknanya daripada 'mengaji'."
             },
             {
               "name": "Rumus Kata Kerja Transitif",
@@ -343,7 +343,7 @@
             {
               "name": "Spesifikasi SPM Kertas 1 Bahagian B",
               "expression": "Pilih 1 daripada 4 soalan → Panjang: 350 – 500 patah perkataan → Peruntukan markah: 70 markah",
-              "note": "Masa cadangan menjawab ialah 1 jam (60 minit) daripada keseluruhan 2 jam Kertas 1."
+              "note": "Masa cadangan menjawab ialah 1 jam 30 minit (90 minit) daripada keseluruhan 2 jam Kertas 1 (Bahagian A: 30 minit)."
             },
             {
               "name": "Formula Perenggan Pendahuluan (AR-AH-AA)",
@@ -482,9 +482,9 @@
         },
         "KOMSAS: Drama": {
           "language": "Bahasa Melayu",
-          "summary": "Bab ini memfokuskan kajian elemen intrinsik drama KSSM Tingkatan 4, iaitu Berkhidmat untuk Negara karya Affifudin Omar daripada antologi Jaket Kulit Kijang dari Istanbul. Dalam peperiksaan SPM Kertas 2 (Bahagian B), pemahaman petikan drama menguji keupayaan murid mentafsir dialog, mengenal pasti aspek sastera serta nilai murni, dan menjawab soalan KBAT secara tersusun.",
+          "summary": "Bab ini memfokuskan kajian elemen intrinsik drama KSSM Tingkatan 4, iaitu Berkhidmat untuk Negara karya Affix Zulkarnaen Adam daripada antologi Jaket Kulit Kijang dari Istanbul. Dalam peperiksaan SPM Kertas 2 (Bahagian B), pemahaman petikan drama menguji keupayaan murid mentafsir dialog, mengenal pasti aspek sastera serta nilai murni, dan menjawab soalan KBAT secara tersusun.",
           "key_points": [
-            "Teks drama KSSM Tingkatan 4: Drama rasmi dalam antologi Jaket Kulit Kijang dari Istanbul ialah Berkhidmat untuk Negara karya Affifudin Omar yang mengisahkan perubahan sikap Aiman terhadap Program Latihan Khidmat Negara (PLKN).",
+            "Teks drama KSSM Tingkatan 4: Drama rasmi dalam antologi Jaket Kulit Kijang dari Istanbul ialah Berkhidmat untuk Negara karya Affix Zulkarnaen Adam yang mengisahkan perubahan sikap Aiman terhadap Program Latihan Khidmat Negara (PLKN).",
             "Ciri utama drama: Karya sastera berbentuk skrip lakonan yang digerakkan melalui dialog (pertuturan watak), monolog (tutur kata seorang diri), dan aksi atau arahan pentas.",
             "Tema dan persoalan: Tema ialah gagasan utama seperti semangat patriotisme dan tanggungjawab generasi muda terhadap negara, manakala persoalan ialah idea sampingan seperti peranan ibu bapa, sikap prejudis, dan kesedaran diri.",
             "Struktur plot drama: Binaan plot tersusun secara kronologi atau bukan kronologi mengikut urutan permulaan (eksposisi), perkembangan, perumitan (konflik), puncak (klimaks), dan peleraian.",
@@ -578,7 +578,7 @@
             {
               "name": "Hukum Peluluhan Awalan meN-",
               "expression": "meN- + (k, t, s, p) → huruf pertama luluh (k→ng, t→n, s→ny, p→m)",
-              "note": "Berlaku pada kata dasar asli Bahasa Melayu (cth: karang→mengarang, tulis→menulis, sapu→menyapu, pukul→memukul). Pengecualian untuk kata pinjaman dan gugus konsonan (cth: mengkaji, mentadbir, memproses)."
+              "note": "Berlaku pada kata dasar asli Bahasa Melayu (cth: karang→mengarang, tulis→menulis, sapu→menyapu, pukul→memukul). Pengecualian untuk kata pinjaman dan gugus konsonan (cth: mengkritik, mentadbir, memproses), manakala 'mengkaji' ialah kekecualian kata asli Melayu untuk membezakan makna daripada 'mengaji'."
             },
             {
               "name": "Ejaan Kata Majmuk Mantap",
@@ -598,12 +598,12 @@
             {
               "name": "Jenis Kata Ganda",
               "expression": "Kata Ganda Penuh (buku-buku) | Separa (lelabah, bantu-membantu) | Berentak (gunung-ganang, kuih-muih, saudara-mara)",
-              "note": "Setiap jenis penggandaan mesti menggunakan tanda sempang (-), kecuali kata ganda separa berimbuhan awalan pada kata tunggal lama seperti lelangit dan sesiku."
+              "note": "Setiap jenis penggandaan mesti menggunakan tanda sempang (-), kecuali kata ganda separa kata tunggal (seperti lelabah, lelangit, dan sesiku) yang ditulis tanpa tanda sempang."
             }
           ],
           "exam_tips": [
-            "Calon sering tersilap membina ayat menggunakan kata terbitan atau kata majmuk yang diubah imbuhannya; pastikan perkataan yang dikenal pasti digunakan dalam ayat exactly seperti bentuk asalnya (atau mengikut arahan soalan) dengan makna yang tepat mengikut konteks ayat.",
-            "Elakkan menyenaraikan kata sendi nama atau kata kerja terbitan yang mengandungi kata pinjaman sebagai kata luluh; contohnya \"mengkaji\", \"mentafsir\", dan \"memproses\" tidak meluluhkan huruf pertama kata dasar."
+            "Calon sering tersilap membina ayat menggunakan kata terbitan atau kata majmuk yang diubah imbuhannya; pastikan perkataan yang dikenal pasti digunakan dalam ayat tepat seperti bentuk asalnya (atau mengikut arahan soalan) dengan makna yang tepat mengikut konteks ayat.",
+            "Elakkan menyenaraikan kata sendi nama atau kata kerja terbitan yang mengandungi kata pinjaman sebagai kata luluh; contohnya kata pinjaman seperti \"mengkritik\", \"mentafsir\", dan \"memproses\" serta kekecualian kata asli \"mengkaji\" tidak meluluhkan huruf pertama kata dasar."
           ]
         },
         "Tatabahasa: Sintaksis (binaan ayat, frasa, ragam ayat)": {
@@ -645,7 +645,7 @@
             }
           ],
           "exam_tips": [
-            "Semasa menukarkan ayat aktif kepada ayat pasif, kenal pasti dahulu jenis kata ganti nama diri pelaku: ganti nama diri pertama/kedua tidak boleh menggunakan imbuhan \"di-\" atau kata sendi \"oleh\" (salah: *Buku itu dibaca oleh saya*).",
+            "Semasa menukarkan ayat aktif kepada ayat pasif, kenal pasti dahulu jenis kata ganti nama diri pelaku: ganti nama diri pertama/kedua tidak boleh menggunakan imbuhan \"di-\" atau kata sendi \"oleh\" (salah: \"Buku itu dibaca oleh saya\").",
             "Apabila menukarkan cakap ajuk kepada cakap pindah, jangan tertinggal penukaran kata ganti nama, kata tunjuk, dan penanda masa/tempat (cth: \"saya\" → \"dia\", \"esok\" → \"keesokan harinya\", \"di sini\" → \"di situ\") serta buang semua tanda petik dan kata seru."
           ]
         },
@@ -664,7 +664,7 @@
             {
               "name": "Penggunaan Kata Pemeri",
               "expression": "ialah + Frasa Nama | adalah + Frasa Adjektif / Frasa Sendi Nama",
-              "note": "Contoh: \"Beliau ialah pengetua sekolah.\" / \"Kenyataan itu adalah benar.\" Jangan gunakan kata pemeri di hadapan kata kerja (salah: *adalah dimaklumkan*, *adalah merupakan*)."
+              "note": "Contoh: \"Beliau ialah pengetua sekolah.\" / \"Kenyataan itu adalah benar.\" Jangan gunakan kata pemeri di hadapan kata kerja (salah: \"adalah dimaklumkan\", \"adalah merupakan\")."
             },
             {
               "name": "Penggunaan Kata Nafi",
@@ -679,17 +679,17 @@
             {
               "name": "Hukum Apitan Kata Kerja & di-per-",
               "expression": "meN-...-kan (objek bergerak/alat/kausatif) vs meN-...-i (objek tidak bergerak/penerima) | di- + per- + [Kata Adjektif] (tanpa -kan)",
-              "note": "Contoh: \"Hakim menjatuhkan hukuman\" vs \"Hakim menjatuhi pesalah hukuman\". Untuk kata adjektif, gunakan \"diperbesar\", \"diperindah\", \"dipercepat\" (jangan tambah -kan), serta gunakan \"diperoleh\" (bukan *diperolehi*)."
+              "note": "Contoh: \"Hakim menjatuhkan hukuman\" vs \"Hakim menjatuhi pesalah hukuman\". Untuk kata adjektif, gunakan \"diperbesar\", \"diperindah\", \"dipercepat\" (jangan tambah -kan), serta gunakan \"diperoleh\" (bukan \"diperolehi\")."
             },
             {
               "name": "Hukum Jamak & Penjodoh Bilangan",
               "expression": "Kata Bilangan Tak Tentu (para, semua, segala, banyak) + Kata Nama Tunggal (TIDAK digandakan)",
-              "note": "Betul: \"para pelajar\", \"semua murid\", \"kedua-dua buah rumah\". Salah: *para-para pelajar*, *semua murid-murid*, *kebanyakan peserta-peserta*."
+              "note": "Betul: \"para pelajar\", \"semua murid\", \"kedua-dua buah rumah\". Salah: \"para-para pelajar\", \"semua murid-murid\", \"kebanyakan peserta-peserta\"."
             },
             {
               "name": "Hukum Kata Penguat dengan Kata Adjektif",
               "expression": "Penguat Hadapan (terlalu, paling, agak) + KA | KA + Penguat Belakang (sekali, benar, nian) | Penguat Bebas (amat, sangat, sungguh)",
-              "note": "Elakkan penguat berganda yang bertentangan aturan: \"paling terbesar\" atau \"sangat cantik sekali\" adalah salah; yang betul ialah \"paling besar\", \"terbesar\", atau \"amat cantik sekali\"."
+              "note": "Elakkan penguat berganda yang salah seperti \"paling terbesar\", \"paling cantik sekali\", atau \"tercantik sekali\" (yang betul: \"paling besar\", \"terbesar\"). Ketiga-tiga kata penguat bebas (\"amat\", \"sangat\", \"sungguh\") dibenarkan bergabung dengan \"sekali\" (cth: \"amat cantik sekali\", \"sangat cantik sekali\")."
             }
           ],
           "exam_tips": [
@@ -1074,7 +1074,7 @@
           "summary": "Bab ini merangkumi pemahaman serta kajian aspek sastera bagi drama rasmi KSSM Tingkatan 4 (Berkhidmat untuk Negara) dan Tingkatan 5 (Bukan Gila). Dalam peperiksaan SPM Kertas 2 (Bahagian B), calon diuji keupayaan mentafsir maksud rangkai kata, menganalisis maklumat petikan, dan mengemukakan idea KBAT berdasarkan teks drama atau bahan sastera.",
           "key_points": [
             "Definisi dan struktur drama: Karya sastera berbentuk dialog dan aksi yang ditulis untuk dipentaskan, dibahagikan kepada babak dan adegan serta dilengkapi arahan pentas.",
-            "Drama Tingkatan 4 (Berkhidmat untuk Negara): Karya Affifuddin Omar dalam antologi Jaket Kulit Kijang dari Istanbul yang bertemakan semangat patriotik dan tanggungjawab remaja (Aiman) terhadap Program Latihan Khidmat Negara (PLKN).",
+            "Drama Tingkatan 4 (Berkhidmat untuk Negara): Karya Affix Zulkarnaen Adam dalam antologi Jaket Kulit Kijang dari Istanbul yang bertemakan semangat patriotik dan tanggungjawab remaja (Aiman) terhadap Program Latihan Khidmat Negara (PLKN).",
             "Drama Tingkatan 5 (Bukan Gila): Karya Sharif Shaary dalam antologi Sejadah Rindu yang bertemakan penderitaan pesakit barah otak (Azmir) yang disalah anggap gila serta kurangnya kasih sayang keluarga dan masyarakat.",
             "Binaan plot drama: Terdiri daripada lima peringkat iaitu permulaan (eksposisi), perkembangan, perumitan (konflik watak), klimaks (kemuncak ketegangan), dan peleraian.",
             "Teknik penceritaan drama: Meliputi dialog (perbualan antara watak), monolog (tuturan sendirian watak di pentas), imbas kembali, imbas muka, kejutan, dan saspens.",
@@ -1084,7 +1084,7 @@
             {
               "name": "Binaan Plot Drama",
               "expression": "Permulaan → Perkembangan → Perumitan → Klimaks → Peleraian",
-              "note": "Konflik memuncak pada tahap klimaks; contohnya Aiman insaf di kem PLKN atau Azmir meninggal dunia di wad."
+              "note": "Konflik memuncak pada tahap klimaks; contohnya dalam \"Berkhidmat untuk Negara\", bapa Aiman bertegas menolak permintaan Aiman untuk mengecualikannya daripada PLKN, dan dalam \"Bukan Gila\", Azmir diserang sakit kepala yang teruk semasa latihan drama sehingga menghantukkan kepalanya ke lantai (kematian Azmir di wad berlaku pada tahap peleraian)."
             },
             {
               "name": "Format Jawapan Pemahaman Sastera",
@@ -2015,7 +2015,7 @@
           "key_points": [
             "Jawatankuasa Kerja 1946: Ditubuhkan pada 25 Julai 1946 yang dianggotai wakil Raja-raja Melayu, wakil UMNO dan pegawai kanan British untuk merangka Perjanjian Persekutuan Tanah Melayu bagi menggantikan Malayan Union.",
             "Penentangan PUTERA-AMCJA: Gabungan golongan nasionalis Melayu radikal dan pertubuhan bukan Melayu yang menolak Jawatankuasa Kerja kerana tidak demokratik tanpa wakil bukan Melayu, lalu mengemukakan Perlembagaan Rakyat serta melancarkan Hartal pada 20 Oktober 1947.",
-            "Faktor Penubuhan PTM 1948: Didorong oleh penentangan orang Melayu terhadap Malayan Union, cadangan Raja-raja Melayu dan UMNO untuk menubuhkan persekutuan berkonsepkan Negeri-negeri Melayu Bersekutu, serta sokongan pentadbir British sejajar dasar dekolonisasi Piagam Atlantik 1945.",
+            "Faktor Penubuhan PTM 1948: Didorong oleh penentangan orang Melayu terhadap Malayan Union, cadangan Raja-raja Melayu dan UMNO untuk menubuhkan persekutuan berkonsepkan Negeri-negeri Melayu Bersekutu, serta sokongan pentadbir British sejajar dasar dekolonisasi Piagam Atlantik 1941 (yang disarankan oleh PBB).",
             "Pentadbiran Persekutuan: Menggabungkan sembilan buah negeri Melayu dan dua buah Negeri-negeri Selat (Pulau Pinang dan Melaka) di bawah Pesuruhjaya Tinggi British yang mempunyai kuasa eksekutif dan dibantu Majlis Mesyuarat Persekutuan serta Majlis Perundangan Persekutuan.",
             "Kedaulatan Raja-raja Melayu: Majlis Raja-Raja dibentuk bagi membolehkan Raja-raja Melayu memberikan pandangan dalam perkara tertentu, manakala di peringkat negeri, Sultan bertanggungjawab mengesahkan rang undang-undang yang diluluskan Dewan Perundangan Negeri.",
             "Kesan Penubuhan PTM 1948: Mengembalikan kedudukan dan kedaulatan Raja-raja Melayu, memelihara kedudukan istimewa orang Melayu serta kepentingan sah kaum lain, mengetatkan syarat kewarganegaraan dan membuka ruang kerjasama kaum ke arah berkerajaan sendiri."
@@ -2139,7 +2139,7 @@
           "key_points": [
             "Perkembangan Pilihan Raya Awal: Dimulakan dengan Pilihan Raya Majlis Perbandaran Pulau Pinang (1 Disember 1951), diikuti Pilihan Raya Majlis Perbandaran Kuala Lumpur (Februari 1952) yang dimenangi pakatan UMNO-MCA (9 daripada 12 kerusi) dan Pilihan Raya Negeri pada tahun 1954.",
             "Pilihan Raya di Sarawak dan Sabah: Proses demokrasi tempatan turut berkembang di Malaysia Timur menerusi Pilihan Raya Majlis Daerah pertama di Sarawak pada tahun 1956 (Majlis Perbandaran Kuching) dan Pilihan Raya Majlis Tempatan pertama di Sabah pada 16 Disember 1962.",
-            "Penentuan Kerusi Pilihan Raya Umum 1955: Jawatankuasa Pilihan Raya mencadangkan Cadangan Minoriti (60 kerusi dipilih) yang disokong Perikatan dan Cadangan Majoriti (52 kerusi dipilih), namun kerajaan British menetapkan 52 kerusi dipilih daripada jumlah 98 kerusi MPP.",
+            "Penentuan Kerusi Pilihan Raya Umum 1955: Jawatankuasa Pilihan Raya mencadangkan Cadangan Minoriti (60 kerusi dipilih) yang disokong Perikatan dan Cadangan Majoriti (44 kerusi dipilih), namun kerajaan British menetapkan 52 kerusi dipilih daripada jumlah 98 kerusi MPP.",
             "Proses Pilihan Raya Umum Pertama (1955): Melibatkan penetapan 52 sempadan kawasan, kelulusan rang undang-undang (Ogos 1954), pendaftaran pengundi (mulai 18 Oktober 1954), penamaan calon (15 Jun 1955), kempen 45 hari, hari mengundi pada 27 Julai 1955 serta pengiraan undi.",
             "Keputusan Pilihan Raya MPP 1955: Parti Perikatan (UMNO-MCA-MIC) mencatat kemenangan besar dengan memenangi 51 daripada 52 kerusi yang dipertandingkan, manakala PAS memenangi baki satu kerusi di kawasan Kerian, Perak.",
             "Penubuhan MPP 1955 dan Kabinet Pertama: Penubuhan Majlis Perundangan Persekutuan 1955 menggantikan Sistem Ahli apabila Tunku Abdul Rahman dilantik sebagai Ketua Menteri pertama mengetuai 10 orang Menteri tempatan pelbagai kaum bersama 3 pegawai British untuk menguruskan pentadbiran serta menuntut kemerdekaan."
@@ -2312,7 +2312,7 @@
             "Ciri Tradisional Perlembagaan: Merangkumi empat teras warisan iaitu Kesultanan atau Pemerintahan Beraja, agama Islam sebagai agama Persekutuan, bahasa Melayu sebagai bahasa kebangsaan, serta kedudukan istimewa orang Melayu dan bumiputera di bawah Perkara 153.",
             "Ciri Moden Perlembagaan: Terdiri daripada pembentukan Kerajaan Persekutuan (pembahagian kuasa pusat dan negeri), sistem Demokrasi Berparlimen melalui pilihan raya, serta kewarganegaraan yang sama bagi seluruh Persekutuan.",
             "Pindaan Perlembagaan 1963: Dilakukan selepas pembentukan Malaysia bagi membentuk struktur Mahkamah Atasan dengan Mahkamah Persekutuan sebagai mahkamah tertinggi, menubuhkan Mahkamah Tinggi Borneo serta memperkenalkan jawatan Yang di-Pertua Negeri bagi Sarawak dan Sabah.",
-            "Pindaan Perlembagaan 1965: Diluluskan oleh Parlimen pada 7 Ogos 1965 berikutan pemisahan Singapura pada 9 Ogos 1965 dengan memansuhkan semua perkara berkaitan Singapura dalam aspek imigresen, kewangan, hubungan luar dan pertahanan."
+            "Pindaan Perlembagaan 1965: Perjanjian pemisahan ditandatangani pada 7 Ogos 1965, dan usul Pindaan Perlembagaan (Pindaan Singapura) diluluskan oleh Parlimen pada 9 Ogos 1965 sejajar dengan pemisahan Singapura bagi memansuhkan semua perkara berkaitan Singapura dalam aspek imigresen, kewangan, hubungan luar dan pertahanan."
           ],
           "formulas_or_rules": [
             {
@@ -4150,7 +4150,7 @@
           "formulas_or_rules": [
             {
               "name": "Rukun Talak & Rujuk",
-              "expression": "1. Suami | 2. Isteri | 3. Lafaz talak (Sighah: Soreh atau Kinayah)",
+              "expression": "Rukun Talak: 1. Suami | 2. Isteri | 3. Lafaz talak (Sighah: Soreh/Kinayah)  ||  Rukun Rujuk: 1. Suami | 2. Isteri dalam idah raj'i | 3. Lafaz rujuk (Sighah)",
               "note": "Rujuk hanya sah bagi talak raj'i (talak 1 atau 2) semasa isteri masih dalam tempoh idah tanpa akad nikah baharu."
             },
             {
@@ -4315,7 +4315,7 @@
             {
               "name": "Biodata & Tarikh Penting Ahmad bin Ibrahim",
               "expression": "Lahir: 15 Mei 1916M (Singapura) → Pindaan Perkara 121(1A) → Wafat: 17 April 1999M",
-              "note": "Nama penuh: Tan Sri Datuk Profesor Ahmad bin Mohamad Ibrahim; berkelulusan Universiti Cambridge dan Lincoln's Inn."
+              "note": "Nama penuh: Tan Sri Datuk Profesor Ahmad bin Mohamad Ibrahim; berkelulusan Universiti Cambridge dan Middle Temple, London."
             },
             {
               "name": "Formula Jawapan Iktibar Tokoh (KBAT)",
@@ -7579,8 +7579,8 @@
             },
             {
               "name": "Exponential Model",
-              "expression": "y = Caˣ or y = abˣ (a > 0, a ≠ 1)",
-              "note": "Used for rapid growth (a > 1, e.g. population or compound interest) or decay (0 < a < 1, e.g. cooling or depreciation)."
+              "expression": "y = Caˣ  (C ≠ 0, a > 0, a ≠ 1)",
+              "note": "Used for rapid growth (a > 1, e.g. population or compound interest) or decay (0 < a < 1, e.g. cooling or depreciation); C is the initial value at x = 0."
             }
           ],
           "exam_tips": [
@@ -8553,7 +8553,7 @@
             {
               "name": "Refraction of Water Waves",
               "expression": "v₁ ÷ λ₁ = v₂ ÷ λ₂  (since f₁ = f₂)",
-              "note": "Deep → shallow water: speed v decreases, wavelength λ decreases, wavefront bends towards normal. Shallow → deep water: v increases, λ increases, bends away from normal."
+              "note": "Deep → shallow water: speed v decreases, wavelength λ decreases, direction of wave propagation bends towards the normal (wavefronts become more parallel to the boundary). Shallow → deep water: v increases, λ increases, direction of propagation bends away from the normal."
             },
             {
               "name": "Young's Interference Formula",
@@ -8724,7 +8724,7 @@
             "Electric field and current: An electric field is a region where an electric charge experiences a force; electric current is the rate of flow of charge through a conductor.",
             "Potential difference and e.m.f.: Potential difference is the work done in moving one coulomb of charge between two points, whereas e.m.f. is the total energy supplied by a source to drive one coulomb around a complete circuit.",
             "Ohmic vs non-ohmic conductors: Ohmic conductors obey V ∝ I with a constant-gradient straight-line I–V graph, while non-ohmic conductors (like filament bulbs) have increasing resistance as temperature rises.",
-            "Factors affecting resistance: The resistance of a wire is directly proportional to its length and temperature (for metals), inversely proportional to its cross-sectional area, and depends on the material's resistivity.",
+            "Factors affecting resistance: The resistance of a wire is directly proportional to its length, inversely proportional to its cross-sectional area, increases with temperature (for metals), and depends on the material's resistivity.",
             "Internal resistance (r): Opposition to current flow inside a dry cell or battery caused by its electrolyte, resulting in a voltage drop Ir whenever current is drawn.",
             "Electrical energy efficiency: Useful output power divided by total input power (× 100%); using high-efficiency appliances (such as LED lamps) reduces energy wastage as heat."
           ],
@@ -8966,9 +8966,9 @@
               "note": "The hypothesis must link the manipulated variable directly to the responding variable."
             },
             {
-              "name": "Laboratory Waste Disposal Categories",
-              "expression": "Category A (Organic solvents) | Category B (Hydrogen peroxide) | Category C (Solid waste) | Category D (Heavy metals/Toxic)",
-              "note": "Never pour these wastes into the sink; collect them in labelled special waste containers for scheduled disposal."
+              "name": "Chemical Waste Disposal Rules (KSSM 1.3)",
+              "expression": "Organic solvents & hydrocarbons → special labelled containers | Solid waste → special containers | Heavy metals/toxic → evaporate in fume chamber in plastic bag → special container | pH < 5 or pH > 9 → closed labelled containers | H₂O₂ → low conc. into sink; high conc. dilute & treat with Na₂SO₃ first",
+              "note": "Do not pour organic solvents, hydrocarbons, strong acids/alkalis (pH < 5 or pH > 9), solid wastes, or heavy metals directly into the sink; high-concentration hydrogen peroxide is diluted with water and decomposed using sodium sulphite before pouring into the sink."
             },
             {
               "name": "Reactive Metal Storage Rule",
@@ -10660,7 +10660,7 @@
       "Form 1": {
         "1: Introduction to Scientific Investigation / Pengenalan kepada Penyiasatan Saintifik": {
           "language": "English",
-          "summary": "This chapter introduces laboratory safety, SI physical quantities, precision measuring instruments, density calculations, and the systematic steps of a scientific investigation. In SPM, this chapter forms the foundation for Paper 1 objective questions on instrument readings and Paper 2/3 questions on identifying variables, plotting graphs, and preventing experimental errors.",
+          "summary": "This chapter introduces laboratory safety, SI physical quantities, precision measuring instruments, density calculations, and the systematic steps of a scientific investigation. In SPM, this chapter forms the foundation for Paper 1 objective questions on instrument readings and Paper 2 questions (Sections A and C) on identifying variables, plotting graphs, and preventing experimental errors.",
           "key_points": [
             "Hazard symbols: Laboratory chemical bottles carry standard warning labels—irritant, flammable, explosive, toxic, corrosive, and radioactive—to dictate safe handling procedures.",
             "Accuracy, consistency, and sensitivity: Accuracy is closeness to the true value, consistency is repeatability across readings, and sensitivity is the ability to detect small changes (e.g., micrometer screw gauge detects 0.01 mm).",
@@ -12162,7 +12162,7 @@
             "Types of animal skeletons: Endoskeletons (internal bones/cartilage in vertebrates), exoskeletons (external chitin shells in insects/crabs), and hydrostatic skeletons (fluid pressure in earthworms/jellyfish) provide body support and movement.",
             "Aquatic vs terrestrial vertebrate support: Aquatic vertebrates like whales rely on water buoyancy and have small pectoral/pelvic girdles (becoming crushed by their own weight if stranded), whereas terrestrial vertebrates have strong girdles and limbs (and birds have hollow bones for flight).",
             "Connective tissues at joints: Tendons attach muscle to bone (inelastic), ligaments attach bone to bone (elastic), cartilage cushions bones as a shock absorber, and synovial fluid lubricates the joint.",
-            "Human growth pattern: Follows a sigmoid (S-shaped) curve with rapid growth in infancy, steady growth in childhood, a puberty growth spurt (girls start earlier at 10–12 years; boys overtake at 12–14 years), zero growth in adulthood, and negative growth in old age.",
+            "Human growth pattern: Follows a sigmoid (S-shaped) curve with rapid growth in infancy, steady growth in childhood, a puberty growth spurt (girls experience an earlier growth spurt at 12–14 years and are temporarily taller/heavier than boys; boys undergo a faster growth spurt and overtake girls after age 14), zero growth in adulthood, and negative growth in old age.",
             "Support in terrestrial plants: Woody plants rely on lignified xylem tissues and specialised roots (buttress, prop, stilt roots), whereas non-woody herbaceous plants depend on cell turgidity, tendrils, twining stems, or clasping roots.",
             "Support in aquatic plants: Submerged and floating aquatic plants (such as water hyacinth and lotus) contain aerenchyma tissues with large air spaces that provide buoyancy and keep leaves near the water surface for photosynthesis."
           ],
@@ -12284,7 +12284,7 @@
           "formulas_or_rules": [
             {
               "name": "Common Alloys & Compositions",
-              "expression": "Steel = Iron (99%) + Carbon (1%) | Bronze = Copper (88%) + Tin (12%) | Brass = Copper (75%) + Zinc (25%) | Pewter = Tin (96%) + Copper (3%) + Antimony (1%) | Duralumin = Aluminium (93%) + Copper (3%) + Magnesium (3%) + Manganese (1%)",
+              "expression": "Steel = Iron (99%) + Carbon (1%) | Bronze = Copper (88%) + Tin (12%) | Brass = Copper (75%) + Zinc (25%) | Pewter = Tin (96%) + Copper (3%) + Antimony (1%) | Duralumin = Aluminium (95%) + Copper (3%) + Magnesium (1%) + Manganese (1%)",
               "note": "Memorise one main use for each: Steel (bridges/buildings), Bronze (medals/statues), Brass (musical instruments/keys), Pewter (trophies), Duralumin (aircraft bodies)."
             },
             {
@@ -12472,7 +12472,7 @@
           "summary": "This chapter covers balanced diets, food calorific values, plant macronutrients and micronutrients, the nitrogen cycle, and modern food production and processing technologies. SPM questions heavily test calorific value calculations, plant mineral deficiency symptoms (N, P, K), nitrogen cycle bacteria, and matching food processing methods or additives to their functions.",
           "key_points": [
             "Balanced diet and Pinggan Sihat Malaysia: Follows the Quarter-Quarter-Half (#SukuSukuSeparuh) guide—1/4 carbohydrates, 1/4 protein, and 1/2 fruits and vegetables—to supply all seven food classes and prevent malnutrition.",
-            "Calorific value of food: Energy released when 1 g of food is completely oxidised; fats provide 37 kJ g⁻¹, whereas carbohydrates and proteins each provide 17 kJ g⁻¹.",
+            "Calorific value of food: Energy released when 1 g of food is completely oxidised; fats provide 37.6 kJ g⁻¹, whereas carbohydrates and proteins each provide 16.7 kJ g⁻¹.",
             "Plant nutrients: Macronutrients (C, H, O, N, P, K, Ca, Mg, S) are needed in large quantities while micronutrients (B, Fe, Zn, Mn, Cu, Mo, Cl, Ni) are needed in trace quantities; N, P, or K deficiencies cause chlorosis, purplish leaves with poor roots, or scorched leaf edges respectively.",
             "Nitrogen cycle: Balances atmospheric nitrogen through nitrogen fixation (Rhizobium, lightning), ammonification, nitrification (Nitrosomonas and Nitrobacter), plant assimilation, and denitrification back to N₂ gas.",
             "Food production technology: Improves yield and quality via selective cross-breeding (Tenera oil palm = Dura × Pisifera), hydroponics, aeroponics, tissue culture, genetic engineering (GMF), and crop rotation.",
@@ -12487,7 +12487,7 @@
             },
             {
               "name": "Standard Calorific Values",
-              "expression": "Carbohydrate = 17 kJ g⁻¹ | Protein = 17 kJ g⁻¹ | Fat = 37 kJ g⁻¹ | 1 cal = 4.2 J",
+              "expression": "Carbohydrate = 16.7 kJ g⁻¹ | Protein = 16.7 kJ g⁻¹ | Fat = 37.6 kJ g⁻¹ | 1 cal = 4.2 J",
               "note": "Fats supply more than twice the energy per gram compared to carbohydrates or proteins."
             },
             {
@@ -13028,7 +13028,7 @@
             {
               "name": "Kedudukan Baki Akaun dalam Imbangan Duga",
               "expression": "Debit (Dt): Aset + Belanja + Ambilan + Pulangan Jualan + Diskaun Diberi  |  Kredit (Kt): Liabiliti + Modal + Hasil + Pulangan Belian + Diskaun Diterima + Peruntukan Hutang Ragu + Susut Nilai Terkumpul",
-              "note": "Akaun kontra seperti Pulangan Jualan, Diskaun Diberi, Pulangan Belian, Diskaun Diterima, Peruntukan Hutang Ragu dan Susut Nilai Terkumpul berada pada arah bertentangan dengan akaun induknya."
+              "note": "Akaun kontra (Pulangan Jualan, Ambilan, Pulangan Belian, Peruntukan Hutang Ragu, dan Susut Nilai Terkumpul) berbaki bertentangan dengan akaun induknya, manakala Diskaun Diberi ialah Belanja (Debit) dan Diskaun Diterima ialah Hasil (Kredit)."
             },
             {
               "name": "Prinsip Penilaian Inventori Akhir",
@@ -13037,7 +13037,7 @@
             }
           ],
           "exam_tips": [
-            "Sentiasa semak kategori setiap item sebelum memasukkannya ke Imbangan Duga: Pulangan Jualan dan Diskaun Diberi berada di sebelah Debit (mengurangkan hasil), manakala Pulangan Belian dan Diskaun Diterima berada di sebelah Kredit (mengurangkan kos belian).",
+            "Sentiasa semak kategori setiap item sebelum memasukkannya ke Imbangan Duga: Pulangan Jualan (akaun kontra yang mengurangkan jualan) dan Diskaun Diberi (belanja) berada di sebelah Debit, manakala Pulangan Belian (akaun kontra yang mengurangkan belian) dan Diskaun Diterima (hasil) berada di sebelah Kredit.",
             "Jangan sesekali memasukkan nilai Inventori Akhir ke dalam lajur Imbangan Duga kerana Inventori Akhir hanya direkod selepas pengiraan fizikal di luar lejar; hanya Inventori Awal yang wujud dalam Imbangan Duga."
           ]
         },
@@ -13059,14 +13059,14 @@
               "note": "Merupakan hasil jualan barang niaga bersih selepas ditolak pulangan daripada pelanggan (Pulangan Masuk)."
             },
             {
-              "name": "Belian Bersih",
-              "expression": "Belian Bersih = (Belian − Pulangan Belian) + Angkutan Masuk + Duti atas Belian + Insurans/Upah atas Belian",
-              "note": "Kos langsung yang ditanggung untuk membawa masuk barang niaga ke premis perniagaan dimasukkan ke dalam pengiraan Kos Jualan."
+              "name": "Belian Bersih dan Kos Belian",
+              "expression": "Belian Bersih = Belian − Pulangan Belian  |  Kos Belian = Belian Bersih + Angkutan Masuk + Duti atas Belian + Insurans/Upah atas Belian",
+              "note": "Kos langsung yang ditanggung untuk membawa masuk barang niaga ke premis ditambah kepada Belian Bersih untuk mendapatkan Kos Belian."
             },
             {
               "name": "Kos Jualan",
-              "expression": "Kos Jualan = Inventori Awal + Belian Bersih − Inventori Akhir",
-              "note": "Jika terdapat Inventori Awal + Belian Bersih, jumlah tersebut dikenali sebagai Kos Barang untuk Dijual sebelum ditolak Inventori Akhir."
+              "expression": "Kos Jualan = Inventori Awal + Kos Belian − Inventori Akhir",
+              "note": "Jumlah Inventori Awal + Kos Belian dikenali sebagai Kos Barang untuk Dijual sebelum ditolak Inventori Akhir."
             },
             {
               "name": "Untung Kasar dan Untung Bersih",
@@ -13867,7 +13867,7 @@
           "formulas_or_rules": [
             {
               "name": "Langkah Pembangunan Produk Baharu",
-              "expression": "Penjanaan Idea → Penyaringan Idea → Pembangunan Produk & Pengujian Konsep → Strategi Pemasaran → Analisis Perniagaan → Pembangunan Produk → Ujian Pasaran → Komersialisasi",
+              "expression": "Penjanaan Idea → Penyaringan Idea → Pembangunan Konsep & Pengujian Konsep → Strategi Pemasaran → Analisis Perniagaan → Pembangunan Produk → Ujian Pasaran → Komersialisasi",
               "note": "Komersialisasi ialah peringkat terakhir iaitu pelancaran produk secara rasmi ke pasaran selepas ujian pasaran berjaya."
             },
             {
@@ -14864,7 +14864,7 @@
           "formulas_or_rules": [
             {
               "name": "Tindak Balas Pembentukan Hujan Asid",
-              "expression": "SO₂ + H₂O → Asid Sulfurik (H₂SO₄) | NOₓ + H₂O → Asid Nitrik (HNO₃)",
+              "expression": "SO₂ + O₂ + H₂O → Asid Sulfurik (H₂SO₄) | NOₓ + O₂ + H₂O → Asid Nitrik (HNO₃)",
               "note": "Air hujan semula jadi mempunyai pH ≈ 5.6; hujan dikategorikan sebagai hujan asid apabila nilai pH < 5.6."
             },
             {
@@ -14940,7 +14940,7 @@
             "Faktor iklim dan tanih: Suhu, jumlah hujan, dan cahaya matahari menentukan jenis bioma, manakala jenis tanih (seperti laterit, podzol, dan chernozem) mempengaruhi kesuburan serta struktur akar tumbuhan.",
             "Hutan Hujan Tropika: Tumbuh di zon iklim Khatulistiwa yang panas dan lembap sepanjang tahun dengan empat lapisan jelas, berdaun lebar, malar hijau, berakar banir, serta menjadi habitat orang utan dan harimau.",
             "Hutan Monsun Tropika: Mengalami musim kering dan musim lembap yang nyata sehingga menyebabkan pokok kayu keras seperti jati dan cendana menggugurkan daun pada musim kering bagi mengurangkan transpirasi.",
-            "Gurun Panas dan Tundra: Tumbuhan gurun berciri xerofit (seperti kaktus) dan haiwan bersifat nokturnal (seperti unta dan musang fennec), manakala kawasan tundra hanya ditumbuhi lumut, liken, dan pokok renek akibat permafrost.",
+            "Gurun Panas dan Tundra: Tumbuhan gurun berciri xerofit (seperti kaktus) dan haiwan beradaptasi ekstrem (seperti unta yang menyimpan lemak di bonggol serta haiwan nokturnal seperti musang fennec dan tikus jerboa), manakala kawasan tundra hanya ditumbuhi lumut, liken, dan pokok renek akibat permafrost.",
             "Hutan Konifer (Taiga): Terletak di kawasan beriklim sejuk sederhana seperti Kanada dan Siberia dengan pokok berbentuk kon, berdaun jarum, berkulit tebal, dan malar hijau (seperti pain, fir, dan sprus) serta didiami haiwan berbulu tebal."
           ],
           "formulas_or_rules": [
@@ -15060,7 +15060,7 @@
           "formulas_or_rules": [
             {
               "name": "Pembentukan Hujan Asid",
-              "expression": "SO₂ / NOₓ (asap kilang & kenderaan) + H₂O (wap air) → H₂SO₄ (asid sulfurik) / HNO₃ (asid nitrik) → Hujan Asid (pH < 5.6)",
+              "expression": "SO₂ / NOₓ (asap kilang & kenderaan) + O₂ + H₂O (wap air) → H₂SO₄ (asid sulfurik) / HNO₃ (asid nitrik) → Hujan Asid (pH < 5.6)",
               "note": "Menyebabkan keasidan tanih meningkat, kerosakan daun tumbuhan, kakisan struktur bangunan, dan kematian hidupan akuatik."
             },
             {
@@ -15141,7 +15141,7 @@
           "formulas_or_rules": [
             {
               "name": "Pembentukan Hujan Asid",
-              "expression": "SO₂ / NO₂ (Asap kilang & kenderaan) + H₂O (Wap air) → H₂SO₄ / HNO₃ (Hujan asid, pH < 5.6)",
+              "expression": "SO₂ / NO₂ (Asap kilang & kenderaan) + O₂ + H₂O (Wap air) → H₂SO₄ / HNO₃ (Hujan asid, pH < 5.6)",
               "note": "Menghakis struktur bangunan, merosakkan daun tanaman, dan menjejaskan hidupan akuatik apabila air sungai menjadi berasid."
             },
             {

@@ -25,9 +25,8 @@ import question_bank  # noqa: E402
 import textbooks  # noqa: E402
 from syllabus import CHAPTERS, FORMS, PAPERS, SUBJECTS, forms_of, objective_label, written_label  # noqa: E402
 
-LANGUAGES = ["English", "Bahasa Melayu"]
-DIFFICULTIES = ["Easy", "Medium", "Hard"]
-DIFF_LABELS = {"Easy": "🟢 Easy", "Medium": "🟡 Medium", "Hard": "🔴 Hard"}
+DIFFICULTIES = ["All", "Easy", "Medium", "Hard"]
+DIFF_LABELS = {"All": "✨ Mixed", "Easy": "🟢 Easy", "Medium": "🟡 Medium", "Hard": "🔴 Hard"}
 COUNTS = [1, 3, 5, 10, 20]
 
 # Subject -> (icon, short name, accent colour, soft tint bg, category)
@@ -51,10 +50,10 @@ STYLE = {
 }
 
 QUICK_STARTS = [
-    ("⚛️", "Physics · Heat", "Physics (Fizik)", "Form 4", "4: Heat / Haba", "Medium", "English"),
-    ("🏛️", "Sejarah · Malaysia", "Sejarah", "Form 5", "Bab 5: Pembentukan Malaysia", "Medium", "Bahasa Melayu"),
-    ("📐", "Add Maths · Calculus", "Additional Mathematics (Matematik Tambahan)", "Form 5",
-     "2: Differentiation / Pembezaan", "Medium", "English"),
+    ("⚛️", "Physics · Heat", "Physics (Fizik)", "Form 4", "4: Heat / Haba", "All"),
+    ("🏛️", "Sejarah · Pembentukan Malaysia", "Sejarah", "Form 5", "Bab 5: Pembentukan Malaysia", "All"),
+    ("➗", "Maths · Trigonometric Ratios", "Mathematics (Matematik)", "Form 3", "5: Trigonometric Ratios / Nisbah Trigonometri", "All"),
+    ("🧪", "Science · Acids & Alkalis", "Science (Sains)", "Form 2", "6: Acids and Alkalis / Asid dan Alkali", "All"),
 ]
 
 TIPS = [
@@ -264,6 +263,37 @@ header[data-testid="stHeader"] { background:transparent !important; }
   color:#0f172a !important;
 }
 
+/* ---------- Top Navigation Bar ---------- */
+.st-key-topnav {
+  background:#ffffff; border:1px solid #e2e8f0; border-radius:16px;
+  padding:6px; margin-bottom:14px; box-shadow:var(--shadow-xs);
+}
+[class*="st-key-nav_"] button {
+  background:#ffffff !important; border:1.5px solid transparent !important;
+  border-radius:12px !important; min-height:2.75rem;
+  transition:all .15s ease !important;
+}
+[class*="st-key-nav_"] button * { color:#334155 !important; font-weight:700 !important; font-size:.92rem !important; }
+[class*="st-key-nav_"] button:hover { background:#f8fafc !important; border-color:#cbd5e1 !important; }
+[class*="st-key-nav_active_"] button,
+[class*="st-key-nav_active_"] button:hover,
+[class*="st-key-nav_active_"] button:focus {
+  background:linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  border-color:#4f46e5 !important;
+  box-shadow:0 4px 14px rgba(79,70,229,.25) !important;
+}
+[class*="st-key-nav_active_"] button *,
+[class*="st-key-nav_active_"] button:hover *,
+[class*="st-key-nav_active_"] button:focus * { color:#ffffff !important; font-weight:800 !important; }
+
+/* Download button styling (dark-mode safe) */
+.stApp [data-testid="stDownloadButton"] button {
+  background:#ffffff !important; border:1.5px solid #cbd5e1 !important;
+  border-radius:12px !important; min-height:2.7rem;
+}
+.stApp [data-testid="stDownloadButton"] button * { color:#0f172a !important; font-weight:700 !important; }
+.stApp [data-testid="stDownloadButton"] button:hover { border-color:#4f46e5 !important; background:#eef2ff !important; }
+
 /* ---------- Hero Header (Crisp, Sleek Deep Indigo) ---------- */
 .hero {
   position:relative;
@@ -427,7 +457,7 @@ header[data-testid="stHeader"] { background:transparent !important; }
 }
 [class*="st-key-quick_"] button p {
   color:#475569 !important; font-size:.8rem !important; font-weight:500 !important;
-  line-height:1.45 !important; text-align:left !important; margin:0 !important;
+  line-height:1.45 !important; text-align:left !important; white-space:normal !important; margin:0 !important;
 }
 [class*="st-key-quick_"] button strong {
   color:#0f172a !important; font-size:.9rem !important; font-weight:700 !important;
@@ -822,10 +852,53 @@ def _session_stats() -> dict:
     return st.session_state.setdefault("stats", {"xp": 0, "streak": 0, "best_streak": 0, "answered": 0, "correct": 0})
 
 
+def _mistakes_bank() -> list[dict]:
+    return st.session_state.setdefault("mistakes", [])
+
+
+def _fmt_elapsed(secs: float) -> str:
+    s = max(1, int(secs))
+    return f"{s}s" if s < 60 else f"{s // 60}m {s % 60:02d}s"
+
+
+def _short_ch(ch: str) -> str:
+    part = str(ch).split(" / ", 1)[0].strip()
+    return part if len(part) <= 38 else part[:37].rstrip() + "…"
+
+
+def _set_nav(tab: str) -> None:
+    st.session_state["nav_tab"] = tab
+    if tab == "notes":
+        st.session_state["mode"] = "📖 Quick Notes"
+    elif tab == "practice" and st.session_state.get("mode") == "📖 Quick Notes":
+        st.session_state["mode"] = "🎯 Objective"
+
+
+def _sync_mode_to_nav() -> None:
+    m = st.session_state.get("mode", "")
+    st.session_state["nav_tab"] = "notes" if "Notes" in m else "practice"
+
+
+def top_nav() -> str:
+    cur = st.session_state.setdefault("nav_tab", "practice")
+    n_miss = len(_mistakes_bank())
+    with st.container(key="topnav"):
+        c1, c2, c3 = st.columns(3)
+        tabs = [
+            ("practice", "🎯 Practice Quiz", c1),
+            ("notes", "📖 Revision Notes & Formulas", c2),
+            ("mistakes", f"📌 Review Mistakes ({n_miss})" if n_miss else "📌 Review Mistakes", c3),
+        ]
+        for tab_id, lbl, col in tabs:
+            key = f"nav_active_{tab_id}" if cur == tab_id else f"nav_{tab_id}"
+            col.button(lbl, key=key, width="stretch", on_click=_set_nav, args=(tab_id,))
+    return cur
+
+
 def hero():
     stats = _session_stats()
     info = question_bank.model_info()
-    total_q = info.get("mcq_count", 3110) + info.get("subjective_count", 311)
+    total_q = info.get("mcq_count", 3780) + info.get("subjective_count", 378)
     acc = f"{round(stats['correct'] / stats['answered'] * 100)}%" if stats["answered"] else "—"
     st.html(
         '<div class="hero"><div class="hero-grid"><div class="hero-left">'
@@ -878,25 +951,27 @@ def _pick_subject(subject: str) -> None:
     st.session_state.subject = subject
 
 
-def _start_quick(subj: str, form: str, chapter: str, diff: str, lang: str) -> None:
+def _start_quick(subj: str, form: str, chapter: str, diff: str) -> None:
+    st.session_state["nav_tab"] = "practice"
     st.session_state.subject = subj
     st.session_state.form = form
     st.session_state[f"chapter|{subj}|{form}"] = chapter
     st.session_state.mode = "🎯 Objective"
     st.session_state.count = 5
     st.session_state.difficulty = diff
-    st.session_state.language = lang
     st.session_state.source = "🎓 Syllabus"
     st.session_state.regen = True
 
 
 def _back_home() -> None:
+    st.session_state["nav_tab"] = "practice"
     st.session_state.result = None
     st.session_state.mark = None
     st.session_state.error = None
 
 
 def _open_notes_for(subj: str, form: str, chapter: str) -> None:
+    st.session_state["nav_tab"] = "notes"
     st.session_state.subject = subj
     st.session_state.form = form
     st.session_state[f"chapter|{subj}|{form}"] = chapter
@@ -905,6 +980,7 @@ def _open_notes_for(subj: str, form: str, chapter: str) -> None:
 
 
 def _practise_from_notes(subj: str, form: str, chapter: str, count: int = 5) -> None:
+    st.session_state["nav_tab"] = "practice"
     st.session_state.subject = subj
     st.session_state.form = form
     st.session_state[f"chapter|{subj}|{form}"] = chapter
@@ -912,6 +988,22 @@ def _practise_from_notes(subj: str, form: str, chapter: str, count: int = 5) -> 
     st.session_state.count = count
     st.session_state.source = "🎓 Syllabus"
     st.session_state.regen = True
+
+
+def _retry_missed_set(missed_qs: list[dict], settings: dict) -> None:
+    st.session_state["nav_tab"] = "practice"
+    st.session_state.update(
+        mark=None, error=None,
+        result={
+            "kind": "mcq",
+            "data": {"questions": [dict(q) for q in missed_qs], "changes": None, "errors": [],
+                     "truncated": False, "textbook": False, "checked": True},
+            "settings": {**settings, "retry_mode": True},
+            "rid": uuid.uuid4().hex[:12],
+            "secs": 0.0,
+            "started_at": time.time(),
+        },
+    )
 
 
 def _section_changed():
@@ -980,20 +1072,24 @@ def builder() -> dict:
         chapter = st.selectbox("Chapter", [""] + CHAPTERS[subject][form], format_func=lambda c: c or "Any chapter (mixed)",
                                key=f"chapter|{subject}|{form}")
         avail_label = "10 MCQs · 1 Essay" if chapter else f"{ch_count * 10} MCQs"
+        language = question_bank.subject_language(subject)
+        lang_short = "BM" if language == "Bahasa Melayu" else "EN"
         st.html(
             f'<div class="subject-chip" style="--subj:{accent};--subj-tint:{tint}">'
             f'<div class="left"><span class="ico">{icon}</span>'
             f'<div><div class="sname">{esc(short)}</div>'
-            f'<small>{esc(form)} · {ch_count} chapters</small></div></div>'
+            f'<small>{esc(form)} · {ch_count} chapters · {lang_short}</small></div></div>'
             f'<span class="qbadge">{esc(avail_label)}</span></div>'
         )
         step(2, "Mode")
         mode_label = st.segmented_control("Question type", ["🎯 Objective", "✍️ Subjective", "📖 Quick Notes"],
-                                          default="🎯 Objective", key="mode") or "🎯 Objective"
+                                          default="🎯 Objective", key="mode",
+                                          on_change=_sync_mode_to_nav) or "🎯 Objective"
         mode = "notes" if "Notes" in mode_label else ("mcq" if "Objective" in mode_label else "subjective")
         count = 5
-        difficulty = st.session_state.get("difficulty", "Medium")
-        language = st.session_state.get("language", "English")
+        difficulty = st.session_state.get("difficulty", "All")
+        if difficulty not in DIFFICULTIES:
+            difficulty = "All"
         book = None
         topic = ""
         if mode == "notes":
@@ -1005,9 +1101,8 @@ def builder() -> dict:
                            f"content. Choose ✍️ Subjective for {written_label(subject)}-style questions.")
             if mode == "mcq":
                 count = st.segmented_control("How many questions?", COUNTS, default=5, key="count") or 5
-            difficulty = st.segmented_control("Difficulty", DIFFICULTIES, default="Medium", key="difficulty",
-                                              format_func=DIFF_LABELS.get) or "Medium"
-            language = st.segmented_control("Language", LANGUAGES, default="English", key="language") or "English"
+            difficulty = st.segmented_control("Difficulty", DIFFICULTIES, default="All", key="difficulty",
+                                              format_func=DIFF_LABELS.get) or "All"
             step(3, "Questions based on")
             source = st.segmented_control("Questions based on", ["🎓 Syllabus", "📖 My textbook"], default="🎓 Syllabus",
                                           key="source", label_visibility="collapsed") or "🎓 Syllabus"
@@ -1018,7 +1113,7 @@ def builder() -> dict:
             label = (f"✨ Load {count} question{'s' if count > 1 else ''}" if mode == "mcq"
                      else "✨ Load a subjective question")
         go = st.button(label, type="primary", width="stretch", key="go")
-        st.caption("⚡ Instant · loaded from local SPM question & notes bank")
+        st.caption(f"⚡ Instant · {language} · local SPM bank")
     return {"subject": subject, "form": form, "chapter": chapter, "topic": topic.strip()[:150], "mode": mode,
             "count": count, "difficulty": difficulty, "language": language, "book": book, "check": True, "go": go}
 
@@ -1030,6 +1125,7 @@ def start_generation(s: dict) -> None:
     shown = {k: v for k, v in s.items() if k not in ("go", "book")}
     shown["book_label"] = ""
     if s["mode"] == "notes":
+        st.session_state["nav_tab"] = "notes"
         try:
             notes_list = question_bank.get_notes(s["subject"], s["form"], s["chapter"])
             if not notes_list:
@@ -1042,8 +1138,11 @@ def start_generation(s: dict) -> None:
             result={"kind": "notes", "data": {"notes": notes_list}, "settings": shown,
                     "rid": uuid.uuid4().hex[:12], "secs": time.time() - t0})
         return
+    st.session_state["nav_tab"] = "practice"
+    seen_q = st.session_state.setdefault("seen_q", [])
     ctx = {"subject": s["subject"], "form": s["form"], "chapter": s["chapter"],
            "topic": s["topic"], "language": s["language"], "difficulty": s["difficulty"],
+           "exclude_questions": seen_q,
            "source_text": None, "source_label": ""}
     book = s["book"]
     if book:
@@ -1061,10 +1160,17 @@ def start_generation(s: dict) -> None:
     except Exception as e:  # noqa: BLE001
         st.session_state.update(result=None, mark=None, error=jobs.friendly_error(e))
         return
+    if s["mode"] == "mcq":
+        for q in data.get("questions", []):
+            k = question_bank.normalize_q_key(q["question"])
+            if k not in seen_q:
+                seen_q.append(k)
+        if len(seen_q) > 200:
+            del seen_q[:-200]
     st.session_state.update(
         mark=None, error=None,
         result={"kind": s["mode"], "data": data, "settings": shown,
-                "rid": uuid.uuid4().hex[:12], "secs": time.time() - t0})
+                "rid": uuid.uuid4().hex[:12], "secs": time.time() - t0, "started_at": time.time()})
 
 
 # ---------- results (right column) ----------
@@ -1089,20 +1195,32 @@ def notices(d: dict, what: str) -> None:
             st.html('<ul class="mlist">' + "".join(f"<li>{esc(c)}</li>" for c in d["changes"]) + "</ul>")
 
 
-def _answer(rid: str, i: int, letter: str, correct_letter: str) -> None:
+def _answer(rid: str, i: int, letter: str, q_obj: dict, subject: str, form: str) -> None:
     ans_map = st.session_state.setdefault("answers", {}).setdefault(rid, {})
     if i in ans_map:
         return
     ans_map[i] = letter
     stats = _session_stats()
     stats["answered"] += 1
-    if letter == correct_letter:
+    q_key = question_bank.normalize_q_key(q_obj["question"])
+    mistakes = _mistakes_bank()
+    if letter == q_obj["answer"]:
         stats["correct"] += 1
         stats["streak"] += 1
         stats["best_streak"] = max(stats["best_streak"], stats["streak"])
         stats["xp"] += 10
+        st.session_state["mistakes"] = [m for m in mistakes if m["key"] != q_key]
     else:
         stats["streak"] = 0
+        st.session_state.setdefault("mistake_answers", {}).pop(q_key, None)
+        if not any(m["key"] == q_key for m in mistakes):
+            mistakes.append({
+                "key": q_key,
+                "subject": subject,
+                "form": form,
+                "chapter": q_obj.get("chapter", ""),
+                "q": dict(q_obj),
+            })
 
 
 def _format_point_html(point: str, num: int) -> str:
@@ -1175,6 +1293,15 @@ def show_notes(res: dict) -> None:
             f'<div class="rtitle">{esc(n["chapter"])}</div>{chips}</div></div>'
         )
         st.html(_note_body_html(n))
+        md_export = question_bank.format_note_markdown(n)
+        slug = re.sub(r"[^a-zA-Z0-9]+", "_", f"{s['subject']}_{s['form']}_{n['chapter']}").strip("_")[:60]
+        st.download_button(
+            "⬇️ Download Chapter Notes (.md)",
+            data=md_export.encode("utf-8"),
+            file_name=f"{slug}_notes.md",
+            mime="text/markdown",
+            key=f"dl_{rid}",
+        )
 
         all_chs = CHAPTERS[s["subject"]][s["form"]]
         cur_idx = all_chs.index(n["chapter"]) if n["chapter"] in all_chs else -1
@@ -1228,6 +1355,92 @@ def show_notes(res: dict) -> None:
                       on_click=_practise_from_notes, args=(s["subject"], s["form"], n["chapter"], 5))
 
 
+def _answer_mistake(q_key: str, letter: str, correct_letter: str) -> None:
+    m_ans = st.session_state.setdefault("mistake_answers", {})
+    if q_key in m_ans:
+        return
+    m_ans[q_key] = letter
+    stats = _session_stats()
+    stats["answered"] += 1
+    if letter == correct_letter:
+        stats["correct"] += 1
+        stats["streak"] += 1
+        stats["best_streak"] = max(stats["best_streak"], stats["streak"])
+        stats["xp"] += 10
+    else:
+        stats["streak"] = 0
+
+
+def _retry_single_mistake(q_key: str) -> None:
+    st.session_state.setdefault("mistake_answers", {}).pop(q_key, None)
+
+
+def _clear_mastered_mistakes() -> None:
+    m_ans = st.session_state.get("mistake_answers", {})
+    kept = []
+    for item in _mistakes_bank():
+        if m_ans.get(item["key"]) == item["q"]["answer"]:
+            m_ans.pop(item["key"], None)
+        else:
+            kept.append(item)
+    st.session_state["mistakes"] = kept
+
+
+def show_mistakes() -> None:
+    mistakes = _mistakes_bank()
+    m_ans = st.session_state.setdefault("mistake_answers", {})
+    mastered = sum(1 for m in mistakes if m_ans.get(m["key"]) == m["q"]["answer"])
+    st.html(
+        f'<div class="rhead"><div class="big">📌</div><div class="main">'
+        f'<div class="eyebrow">Spaced Repetition · Weak-Spot Drill</div>'
+        f'<div class="rtitle">Review Missed Questions</div>'
+        f'{chip(f"📌 {len(mistakes)} Saved", "lv-hots")}'
+        f'{chip(f"✓ {mastered} Mastered", "ok")}</div></div>'
+    )
+    if not mistakes:
+        st.html(
+            '<div class="note-card"><div class="note-sec-title">🎉 Zero mistakes to review!</div>'
+            '<p style="color:#475569;margin:0">Any MCQ you miss during practice is automatically saved here '
+            'so you can re-attempt and master it.</p></div>'
+        )
+        st.button("🎯 Back to Practice", type="primary", key="again_m_empty", on_click=_set_nav, args=("practice",))
+        return
+
+    if mastered > 0:
+        st.button(f"🧹 Clear {mastered} Mastered Question{'s' if mastered != 1 else ''}",
+                  key="home_clear_m", on_click=_clear_mastered_mistakes)
+
+    for idx, item in enumerate(mistakes):
+        q = item["q"]
+        q_key = item["key"]
+        with st.container(key=f"q_mistake_{idx}"):
+            top = f'<span class="qnum">M{idx + 1}</span>'
+            top += chip(f"{style_of(item['subject'])[0]} {style_of(item['subject'])[1]} · {item['form']}")
+            if item.get("chapter"):
+                top += chip(_short_ch(item["chapter"]), "book")
+            st.html(top + f'<div class="q-text">{esc(q["question"])}</div>')
+            chosen = m_ans.get(q_key)
+            if chosen is None:
+                with st.container(key=f"opts_m_{idx}"):
+                    for k in "ABCD":
+                        st.button(f"**{k}** {md(q['options'][k])}", key=f"m_{idx}_{k}", width="stretch",
+                                  on_click=_answer_mistake, args=(q_key, k, q["answer"]))
+                continue
+            opts = ""
+            for k in "ABCD":
+                cls = "correct" if k == q["answer"] else "wrong" if k == chosen else "dim"
+                mark = " ✓" if k == q["answer"] else " ✗" if k == chosen else ""
+                opts += (f'<div class="opt {cls}"><span class="letter">{k}</span>'
+                         f'<span class="txt">{esc(q["options"][k])}{mark}</span></div>')
+            right = chosen == q["answer"]
+            verdict = "🎉 Mastered! Great recovery. (+10 XP)" if right else f"💡 Still tricky — the answer is {q['answer']}."
+            st.html(opts + f'<div class="explain {"good" if right else "bad"}"><div class="verdict {"good" if right else "bad"}">'
+                    f'{esc(verdict)}</div>{esc(q["explanation"])}</div>')
+            if not right:
+                st.button("🔁 Try this question again", key=f"home_mretry_{idx}",
+                          on_click=_retry_single_mistake, args=(q_key,))
+
+
 def show_mcq(res: dict) -> None:
     d, s, rid = res["data"], res["settings"], res["rid"]
     qs = d["questions"]
@@ -1259,6 +1472,8 @@ def show_mcq(res: dict) -> None:
                 top += chip(q["level"], level_cls(q["level"]))
             if q.get("difficulty"):
                 top += chip(DIFF_LABELS.get(q["difficulty"], q["difficulty"]))
+            if not s.get("chapter") and q.get("chapter"):
+                top += chip(_short_ch(q["chapter"]), "book")
             if d.get("textbook"):
                 if q.get("source_pages"):
                     top += chip(f"📖 Textbook {pages_text(q['source_pages'])}", "book")
@@ -1272,7 +1487,7 @@ def show_mcq(res: dict) -> None:
                 with st.container(key=f"opts_{rid}_{i}"):
                     for k in "ABCD":
                         st.button(f"**{k}** {md(q['options'][k])}", key=f"{rid}_{i}_{k}", width="stretch",
-                                  on_click=_answer, args=(rid, i, k, q["answer"]))
+                                  on_click=_answer, args=(rid, i, k, q, s["subject"], s["form"]))
                 continue
             opts = ""
             for k in "ABCD":
@@ -1292,6 +1507,7 @@ def show_mcq(res: dict) -> None:
     if len(answers) == len(qs) and qs:
         score_pct = round(correct / len(qs) * 100)
         xp_earned = correct * 10 + (25 if score_pct >= 80 else 0)
+        elapsed_secs = st.session_state.setdefault(f"done_secs_{rid}", time.time() - res.get("started_at", time.time()))
         if not st.session_state.get(f"bonus_{rid}") and score_pct >= 80:
             st.session_state[f"bonus_{rid}"] = True
             _session_stats()["xp"] += 25
@@ -1300,24 +1516,40 @@ def show_mcq(res: dict) -> None:
             if score_pct >= 80 else
             ("good", "👍", "Good job", "Read the explanations for the ones you missed, then try another set.")
             if score_pct >= 60 else
-            ("ok", "💪", "Keep going", "Revise this chapter in your textbook, then try again.")
+            ("ok", "💪", "Keep going", "Revise this chapter's Quick Notes, then try again.")
             if score_pct >= 40 else
-            ("low", "📚", "Time to revise", "Go through the explanations carefully. Every mistake now is one less in SPM.")
+            ("low", "📚", "Time to revise", "Review the Quick Notes & Formulas first, then retry your missed questions.")
         )
         st.html(
             f'<div class="finish {cls}"><div class="big">{emoji}</div>'
             f'<h3>{esc(title)}: {correct}/{len(qs)} ({score_pct}%)</h3>'
             f'<div class="msg">{esc(msg)}</div>'
-            f'<div class="finish-stats"><span>✅ {correct} Correct</span><span>⭐ +{xp_earned} XP</span>'
+            f'<div class="finish-stats"><span>✅ {correct}/{len(qs)} Correct</span>'
+            f'<span>⏱️ {_fmt_elapsed(elapsed_secs)}</span>'
+            f'<span>⭐ +{xp_earned} XP</span>'
             f'<span>🔥 Best Streak: {_session_stats()["best_streak"]}</span></div></div>'
         )
-        c1, c2 = st.columns([0.65, 0.35])
-        with c1:
-            if st.button("✨ Load another set", type="primary", width="stretch", key=f"again_{rid}"):
-                st.session_state.regen = True
-                st.rerun()
-        with c2:
-            st.button("🏠 All subjects", width="stretch", key=f"home_{rid}", on_click=_back_home)
+        missed_qs = [q for i, q in enumerate(qs) if answers.get(i) != q["answer"]]
+        if missed_qs:
+            c1, c2, c3 = st.columns([0.4, 0.35, 0.25])
+            with c1:
+                if st.button("✨ Load another set", type="primary", width="stretch", key=f"again_{rid}"):
+                    st.session_state.regen = True
+                    st.rerun()
+            with c2:
+                st.button(f"🔁 Retry {len(missed_qs)} missed", width="stretch", key=f"home_retry_{rid}",
+                          on_click=_retry_missed_set, args=(missed_qs, s))
+            with c3:
+                st.button("📖 Notes", width="stretch", key=f"home_notes_{rid}",
+                          on_click=_open_notes_for, args=(s["subject"], s["form"], s["chapter"]))
+        else:
+            c1, c2 = st.columns([0.65, 0.35])
+            with c1:
+                if st.button("✨ Load another set", type="primary", width="stretch", key=f"again_{rid}"):
+                    st.session_state.regen = True
+                    st.rerun()
+            with c2:
+                st.button("🏠 All subjects", width="stretch", key=f"home_{rid}", on_click=_back_home)
         if not st.session_state.get(f"cheered_{rid}") and score_pct >= 80:
             st.session_state[f"cheered_{rid}"] = True
             st.balloons()
@@ -1394,14 +1626,14 @@ def show_mark(mark: dict, q: dict) -> None:
 def landing(selected: str) -> None:
     st.html('<div class="sec-head"><div class="sec-title">⚡ Quick-start challenges</div>'
             '<span class="sec-pill">1-tap 5-question sprint</span></div>')
-    qcols = st.columns(len(QUICK_STARTS))
-    for idx, (ico, title, subj, form, ch, diff, lang) in enumerate(QUICK_STARTS):
-        qcols[idx].button(
+    qcols = st.columns(2)
+    for idx, (ico, title, subj, form, ch, diff) in enumerate(QUICK_STARTS):
+        qcols[idx % 2].button(
             f"**{ico} {title}**  \n{form} · 5 MCQs",
             key=f"quick_{idx}",
             width="stretch",
             on_click=_start_quick,
-            args=(subj, form, ch, diff, lang),
+            args=(subj, form, ch, diff),
         )
 
     st.html('<div class="sec-head"><div class="sec-title">👆 Tap a subject to start</div>'
@@ -1439,6 +1671,7 @@ PHONE_RESULTS_FIRST = """<style>@media (max-width:640px) {
 def main() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     hero()
+    active_tab = top_nav()
     layout = st.container(key="layout")
     left, right = layout.columns([0.36, 0.64], gap="large")
     with left:
@@ -1446,26 +1679,51 @@ def main() -> None:
     if st.session_state.pop("regen", False):
         s["go"] = True
     res = st.session_state.get("result")
-    st.markdown(subject_vars(res["settings"]["subject"] if res else s["subject"]), unsafe_allow_html=True)
-    if res or s["go"]:
-        st.markdown(PHONE_RESULTS_FIRST, unsafe_allow_html=True)  # on phones, show questions above the builder
+    st.markdown(subject_vars(res["settings"]["subject"] if res and active_tab == "practice" else s["subject"]),
+                unsafe_allow_html=True)
+    if res or s["go"] or active_tab != "practice":
+        st.markdown(PHONE_RESULTS_FIRST, unsafe_allow_html=True)  # on phones, show workspace above builder
     with right:
         if s["go"]:
             start_generation(s)
+            active_tab = st.session_state.get("nav_tab", "practice")
         if st.session_state.get("error"):
             st.error(st.session_state.error)
-        res = st.session_state.get("result")
-        if res:
-            if res["kind"] == "notes":
+        if active_tab == "mistakes":
+            show_mistakes()
+        elif active_tab == "notes":
+            # Auto-load live notes for the currently selected Subject / Form / Chapter!
+            cur_notes_key = (s["subject"], s["form"], s["chapter"])
+            res = st.session_state.get("result")
+            if not res or res["kind"] != "notes" or (
+                res["settings"]["subject"], res["settings"]["form"], res["settings"]["chapter"]
+            ) != cur_notes_key:
+                try:
+                    notes_list = question_bank.get_notes(s["subject"], s["form"], s["chapter"])
+                    res = {
+                        "kind": "notes",
+                        "data": {"notes": notes_list},
+                        "settings": {k: v for k, v in s.items() if k not in ("go", "book")},
+                        "rid": uuid.uuid4().hex[:12],
+                        "secs": 0.0,
+                    }
+                    st.session_state["result"] = res
+                except Exception as e:  # noqa: BLE001
+                    st.error(jobs.friendly_error(e))
+                    res = None
+            if res:
                 show_notes(res)
-            elif res["kind"] == "mcq":
-                show_mcq(res)
-            else:
-                show_subjective(res)
         else:
-            landing(s["subject"])
-    st.caption("Pre-generated SPM KSSM practice questions. Check anything that looks unclear with your "
-               "teacher or textbook.")
+            res = st.session_state.get("result")
+            if res and res["kind"] in ("mcq", "subjective"):
+                if res["kind"] == "mcq":
+                    show_mcq(res)
+                else:
+                    show_subjective(res)
+            else:
+                landing(s["subject"])
+    st.caption("Pre-generated SPM KSSM practice questions & revision notes. Check anything that looks unclear "
+               "with your teacher or textbook.")
 
 
 main()

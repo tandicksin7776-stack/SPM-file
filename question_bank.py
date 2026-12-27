@@ -97,6 +97,25 @@ def model_info() -> dict:
     return info
 
 
+def subject_language(subject: str) -> str:
+    """Return the official SPM language stored for this subject ('English' or 'Bahasa Melayu')."""
+    try:
+        subj_map = load_bank().get("subjects", {}).get(subject, {})
+        for ch_map in subj_map.values():
+            for entry in ch_map.values():
+                lang = entry.get("language")
+                if lang:
+                    return str(lang)
+    except FileNotFoundError:
+        pass
+    return "English"
+
+
+def normalize_q_key(question_text: str) -> str:
+    """Stable normalized key for deduplicating and tracking seen/missed questions."""
+    return re.sub(r"\W+", " ", str(question_text).lower()).strip()
+
+
 # ---------- text / keyword helpers ----------
 
 def _tokens(text: str) -> set[str]:
@@ -184,6 +203,7 @@ def _format_mcq(raw: dict, check: bool, matched_pages: list[int] | None = None, 
         "explanation": str(raw.get("explanation", "")),
         "level": str(raw.get("level", "Understanding")),
         "difficulty": str(raw.get("difficulty", "Medium")),
+        "chapter": chapter_name,
         "source_pages": list(matched_pages) if matched_pages else list(raw.get("source_pages") or []),
         "textbook_point": (
             f"Matched against your textbook excerpt ({chapter_name})"
@@ -200,7 +220,8 @@ def make_mcq_set(count: int, check: bool = True, progress=None, **ctx) -> dict:
     """Load `count` MCQ questions from the local question bank.
 
     Supports filtering by subject, form, chapter (or mixed across chapters when
-    chapter is empty), difficulty, optional focus topic, and optional textbook PDF excerpt.
+    chapter is empty), difficulty ('All'/Easy/Medium/Hard), optional focus topic,
+    optional textbook PDF excerpt, and optional `exclude_questions` to prioritize unseen items.
     """
     if progress:
         progress("Loading questions from local bank")
@@ -209,7 +230,9 @@ def make_mcq_set(count: int, check: bool = True, progress=None, **ctx) -> dict:
     form = ctx.get("form") or ("Form 4" if "Form 4" in avail_forms else avail_forms[0])
     chapter = ctx.get("chapter") or ""
     topic = str(ctx.get("topic") or "").strip()
-    difficulty = ctx.get("difficulty") or "Medium"
+    difficulty = str(ctx.get("difficulty") or "All")
+    filter_diff = difficulty.lower() not in ("all", "mixed", "")
+    exclude_set = {normalize_q_key(x) for x in (ctx.get("exclude_questions") or [])}
     source_text = ctx.get("source_text") or ""
     has_book = bool(source_text)
     page_tokens = _parse_source_pages(source_text) if has_book else {}
@@ -231,7 +254,8 @@ def make_mcq_set(count: int, check: bool = True, progress=None, **ctx) -> dict:
             ])
             t_score = _topic_score(combined, topic)
             pages, b_score = _match_textbook_pages(combined, page_tokens) if has_book else ([], 0)
-            diff_match = 1 if str(raw_q.get("difficulty", "")).lower() == difficulty.lower() else 0
+            diff_match = (1 if str(raw_q.get("difficulty", "")).lower() == difficulty.lower() else 0) if filter_diff else 0
+            unseen = 0 if normalize_q_key(raw_q.get("question", "")) in exclude_set else 1
             candidates.append({
                 "chapter": ch_name,
                 "raw": raw_q,
@@ -239,14 +263,15 @@ def make_mcq_set(count: int, check: bool = True, progress=None, **ctx) -> dict:
                 "b_score": b_score,
                 "t_score": t_score,
                 "diff_match": diff_match,
+                "unseen": unseen,
                 "rand": random.random(),
             })
 
     if not candidates:
         raise ValueError(f"No MCQ questions available for {subject} ({form}).")
 
-    # Rank candidates: topic match -> textbook overlap -> requested difficulty -> random order
-    candidates.sort(key=lambda c: (-c["t_score"], -c["b_score"], -c["diff_match"], c["rand"]))
+    # Rank candidates: topic match -> textbook overlap -> requested difficulty -> unseen first -> random order
+    candidates.sort(key=lambda c: (-c["t_score"], -c["b_score"], -c["diff_match"], -c["unseen"], c["rand"]))
 
     if not chapter and len(entries) > 1:
         # Mixed mode: spread questions across different chapters first
@@ -574,6 +599,37 @@ def get_notes(subject: str, form: str, chapter: str = "") -> list[dict]:
         if ch in form_map:
             ordered.append({"subject": subject, "form": form, "chapter": ch, **form_map[ch]})
     return ordered
+
+
+def format_note_markdown(note: dict) -> str:
+    """Format a chapter's revision note as a clean printable Markdown cheat sheet."""
+    lines = [
+        f"# {note.get('subject', '')} ({note.get('form', '')})",
+        f"## {note.get('chapter', '')}",
+        "",
+        note.get("summary", ""),
+        "",
+    ]
+    fms = note.get("formulas_or_rules") or []
+    if fms:
+        lines.append("### Key Formulas & Essential Rules")
+        for f in fms:
+            note_txt = f" — {f['note']}" if f.get("note") else ""
+            lines.append(f"- **{f['name']}**: `{f['expression']}`{note_txt}")
+        lines.append("")
+    pts = note.get("key_points") or []
+    if pts:
+        lines.append("### Main Revision Points")
+        for i, p in enumerate(pts, 1):
+            lines.append(f"{i}. {p}")
+        lines.append("")
+    tips = note.get("exam_tips") or []
+    if tips:
+        lines.append("### SPM Exam Tips & Common Traps")
+        for t in tips:
+            lines.append(f"- {t}")
+        lines.append("")
+    return "\n".join(lines)
 
 
 def validate_notes(path: Path | None = None) -> dict:
